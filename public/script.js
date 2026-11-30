@@ -18,6 +18,7 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
   portfolioCards.forEach(card => {
     card.hidden = filter !== 'all' && card.dataset.category !== filter;
   });
+  document.querySelector('.portfolio-grid').scrollTo({ left: 0, behavior: 'smooth' });
 }));
 
 const modal = document.querySelector('.gallery-modal');
@@ -38,3 +39,21 @@ document.querySelectorAll('.service-card[data-gallery-filter]').forEach(card => 
   if (filterButton) filterButton.click();
   document.querySelector('#gallery').scrollIntoView({ behavior: 'smooth' });
 }));
+
+const portfolioTrack = document.querySelector('.portfolio-grid');
+document.querySelector('.slider-prev').addEventListener('click', () => {
+  portfolioTrack.scrollBy({ left: -portfolioTrack.clientWidth * 0.85, behavior: 'smooth' });
+});
+document.querySelector('.slider-next').addEventListener('click', () => {
+  portfolioTrack.scrollBy({ left: portfolioTrack.clientWidth * 0.85, behavior: 'smooth' });
+});
+
+// Fall back to a known, local project photo if a browser or cache rejects an image.
+document.querySelectorAll('img[src^="/gallery/"]').forEach(image => {
+  image.addEventListener('error', () => {
+    if (!image.dataset.fallback) {
+      image.dataset.fallback = 'true';
+      image.src = '/gallery/home-renovation.jpg';
+    }
+  });
+});
